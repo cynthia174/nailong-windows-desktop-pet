@@ -1,0 +1,26 @@
+# 奶龙 · Codex 桌宠
+
+以 `222.gif` 里的捧腹大笑动作为蓝本，重新塑造的高清 macOS 原生桌宠。界面没有气泡或状态文字。
+
+## 使用
+
+```bash
+./Scripts/build-app.sh
+open "dist/奶龙.app"
+```
+
+- 单击：从头完整播放一次高清捧腹大笑
+- 动画中再点击：立即从头重播
+- 动作由 9 个关键帧和 8 个手工补画的中间帧组成，共 17 帧单向播放
+- 帧间隔为 0.12 秒，单次 17 帧动作约 2 秒
+- 拖拽：移动位置
+- 双击：重播大笑并打开 Codex
+- 右键：重播、打开 Codex、复位或退出
+
+## 项目结构
+
+- `222.gif`：捧腹大笑原始动作
+- `Sources/NailongPet/Resources/laugh-hd-sheet.png`：重新生成的高清九宫格动画表
+- `Scripts/slice-hd-sheet.py`：将高清动画表切成 9 帧透明 PNG
+- `Sources/NailongPet/main.m`：macOS AppKit 桌宠主程序
+- `Scripts/build-app.sh`：构建可直接双击运行的 `.app`
