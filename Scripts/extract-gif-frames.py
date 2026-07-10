@@ -44,7 +44,7 @@ def remove_connected_background(image):
 
 def main():
     root = Path(__file__).resolve().parent.parent
-    source = root / "222.gif"
+    source = root / "捧腹大笑.gif"
     output = root / "Sources/NailongPet/Resources/laugh"
     if output.exists():
         shutil.rmtree(output)
