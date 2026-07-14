@@ -17,22 +17,29 @@
 @implementation PetView
 - (instancetype)initWithFrame:(NSRect)frame {
     if ((self = [super initWithFrame:frame])) {
-        NSMutableArray *loaded = [NSMutableArray array];
+        NSMutableArray *loaded = [NSMutableArray arrayWithCapacity:17];
+        // Keep the playback order explicit.  The animation assets are packed as
+        // keyframe, in-between, keyframe, ...; relying on directory enumeration
+        // can silently leave the app with only the first image after packaging.
         for (NSInteger i = 0; i < 9; i++) {
             NSString *name = [NSString stringWithFormat:@"frame-%03ld", (long)i];
             NSString *path = [NSBundle.mainBundle pathForResource:name ofType:@"png" inDirectory:@"laugh-hd"];
             NSImage *image = path ? [[NSImage alloc] initWithContentsOfFile:path] : nil;
-            if (image) [loaded addObject:image];
+            if (!image) NSLog(@"Missing laugh frame: %@.png", name);
+            else [loaded addObject:image];
             if (i < 8) {
                 NSString *midName = [NSString stringWithFormat:@"mid-%03ld", (long)i];
                 NSString *midPath = [NSBundle.mainBundle pathForResource:midName ofType:@"png" inDirectory:@"laugh-hd"];
                 NSImage *midImage = midPath ? [[NSImage alloc] initWithContentsOfFile:midPath] : nil;
-                if (midImage) [loaded addObject:midImage];
+                if (!midImage) NSLog(@"Missing laugh in-between: %@.png", midName);
+                else [loaded addObject:midImage];
             }
         }
         self.frames = loaded;
-        self.animationSequence = @[@0, @1, @2, @3, @4, @5, @6, @7, @8,
-                                   @9, @10, @11, @12, @13, @14, @15, @16];
+        NSMutableArray *sequence = [NSMutableArray arrayWithCapacity:loaded.count];
+        for (NSInteger i = 0; i < loaded.count; i++) [sequence addObject:@(i)];
+        self.animationSequence = sequence;
+        NSLog(@"Loaded %lu laugh frames", (unsigned long)self.frames.count);
 
         self.imageView = [NSImageView new];
         self.imageView.imageScaling = NSImageScaleProportionallyUpOrDown;
@@ -76,7 +83,10 @@
     [self.animationTimer invalidate];
     self.frameIndex = 0;
     self.imageView.image = self.frames.firstObject;
-    if (self.frames.count < 2) return;
+    if (self.frames.count < 2 || self.animationSequence.count < 2) {
+        NSLog(@"Laugh animation unavailable: expected 17 frames, found %lu", (unsigned long)self.frames.count);
+        return;
+    }
 
     __weak typeof(self) weakSelf = self;
     self.animationTimer = [NSTimer scheduledTimerWithTimeInterval:0.12 repeats:YES block:^(NSTimer *timer) {

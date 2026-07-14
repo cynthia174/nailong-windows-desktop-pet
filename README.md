@@ -9,6 +9,19 @@
 open "dist/奶龙.app"
 ```
 
+## Windows
+
+Install Python 3.10+ first, then double-click `run-windows.ps1` or run:
+
+```powershell
+py -m pip install pillow
+pyw .\windows_pet.pyw
+```
+
+The Windows version loads all 17 animation frames, stays on top, supports drag,
+continuously loops the laugh animation by default, supports single-click replay,
+double-click to open Codex, and right-click pause/resume actions.
+
 - 单击：从头完整播放一次高清捧腹大笑
 - 动画中再点击：立即从头重播
 - 动作由 9 个关键帧和 8 个手工补画的中间帧组成，共 17 帧单向播放
@@ -23,3 +36,10 @@ open "dist/奶龙.app"
 - `Scripts/slice-hd-sheet.py`：将高清动画表切成 9 帧透明 PNG
 - `Sources/NailongPet/main.m`：macOS AppKit 桌宠主程序
 - `Scripts/build-app.sh`：构建可直接双击运行的 `.app`
+## Windows 预览
+
+这是 Windows 可用的奶龙桌宠版本：默认待机为双手抱肚站立姿态，点击后播放高清捧腹大笑动画；支持透明背景、置顶、拖动、右键菜单和双击打开 Codex。
+
+![奶龙捧腹大笑帧预览](previews/belly-laugh-preview.jpg)
+
+![奶龙捧腹大笑动画](previews/belly-laugh.gif)

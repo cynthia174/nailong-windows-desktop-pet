@@ -6,6 +6,12 @@ cd "$ROOT"
 python3 "$ROOT/Scripts/slice-hd-sheet.py"
 python3 "$ROOT/Scripts/slice-inbetweens.py"
 
+FRAME_COUNT=$(find "$ROOT/Sources/NailongPet/Resources/laugh-hd" -type f -name '*.png' | wc -l | tr -d ' ')
+if [[ "$FRAME_COUNT" != "17" ]]; then
+  echo "Expected 17 laugh frames, found $FRAME_COUNT" >&2
+  exit 1
+fi
+
 APP="$ROOT/dist/奶龙.app"
 CONTENTS="$APP/Contents"
 MACOS="$CONTENTS/MacOS"
